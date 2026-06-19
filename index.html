@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Схема магазина промптов</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f0f4f8; padding: 40px 20px; }
+
+  .flow { display: flex; flex-direction: column; align-items: center; }
+  .node { width: 500px; border-radius: 10px; padding: 18px 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .node-num { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+  .node-title { font-size: 16px; font-weight: bold; margin-bottom: 5px; }
+  .node-path { font-size: 11px; background: rgba(0,0,0,0.06); border-radius: 4px; padding: 4px 10px; margin-bottom: 10px; display: inline-block; }
+  .node-body { font-size: 13px; line-height: 1.7; }
+  .node-body ul { margin-left: 16px; }
+  .node-body li { margin-bottom: 3px; }
+  .key { margin-top: 10px; background: #e8eaf6; border-left: 3px solid #3949ab; padding: 9px 12px; border-radius: 4px; font-size: 12.5px; line-height: 1.5; }
+  .warn { margin-top: 10px; background: #fff8e1; border-left: 3px solid #fbc02d; padding: 9px 12px; border-radius: 4px; font-size: 12px; }
+
+  .n1 { background: #e8f5e9; border-left: 6px solid #43a047; }
+  .n1 .node-num { color: #2e7d32; }
+  .n2 { background: #fff3e0; border-left: 6px solid #fb8c00; }
+  .n2 .node-num { color: #e65100; }
+  .n3 { background: #fce4ec; border-left: 6px solid #e91e63; }
+  .n3 .node-num { color: #880e4f; }
+  .n4 { background: #e3f2fd; border-left: 6px solid #1976d2; }
+  .n4 .node-num { color: #1565c0; }
+  .n5 { background: #e0f2f1; border-left: 6px solid #00897b; }
+  .n5 .node-num { color: #00695c; }
+
+  .arrow { display: flex; flex-direction: column; align-items: center; padding: 6px 0; }
+  .arrow-line { width: 2px; height: 28px; background: #90a4ae; }
+  .arrow-head { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 10px solid #90a4ae; }
+  .arrow-label { font-size: 11px; color: #607d8b; margin: 3px 0; text-align: center; }
+
+  .final { width: 500px; border-radius: 10px; padding: 18px 22px; background: #1a237e; color: white; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+  .final .node-title { color: white; font-size: 15px; margin-bottom: 10px; }
+  .final .step { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; font-size: 13px; line-height: 1.5; }
+  .final .num { background: rgba(255,255,255,0.2); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+</style>
+</head>
+<body>
+
+<div class="flow">
+
+  <div class="node n1">
+    <div class="node-num">УЗЕЛ 1 — ГРУППЫ ПОДПИСЧИКОВ</div>
+    <div class="node-title">Сегментация базы</div>
+    <div class="node-path">📍 Подписчики → Группы</div>
+    <div class="node-body">
+      Создать 3 группы:
+      <ul>
+        <li><b>«Не оплатили»</b> — все новые входящие</li>
+        <li><b>«Оплатили»</b> — после успешного платежа</li>
+        <li><b>«Бесплатный доступ»</b> — для тестирования</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <div class="node n2">
+    <div class="node-num">УЗЕЛ 2 — КАРТОЧКА ТОВАРА</div>
+    <div class="node-title">Создать товар в Магазине</div>
+    <div class="node-path">📍 Оплаты и заявки → Магазин → Создать товар</div>
+    <div class="node-body">
+      Заполнить в карточке:
+      <ul>
+        <li><b>Название:</b> «50 промптов для Midjourney» (заглушка)</li>
+        <li><b>Изображение:</b> превью-обложка</li>
+        <li><b>Цена:</b> 100 руб. (тестовая)</li>
+      </ul>
+      <div class="warn">
+        <b>Действие после оплаты:</b> выбрать <b>«Изменение группы»</b> → указать группу <b>«Оплатили»</b>.<br>
+        Файл здесь не выдается — это делает отдельный сценарий (Узел 3).
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <div class="node n3">
+    <div class="node-num">⚡️ УЗЕЛ 3 — СЦЕНАРИЙ ВЫДАЧИ ФАЙЛА (КЛЮЧЕВОЙ)</div>
+    <div class="node-title">Триггер на смену группы → автовыдача защищённого файла</div>
+    <div class="node-path">📍 Автоматизация → Сценарии → Создать сценарий</div>
+    <div class="node-body">
+      <ul>
+        <li><b>Триггер:</b> «Добавление в группу "Оплатили"»</li>
+        <li><b>Действие:</b> Отправить сообщение с текстом + прикрепить PDF с промптами (заглушка)</li>
+      </ul>
+      <div class="key">
+        🔑 <b>ЗАЩИТА КОНТЕНТА:</b><br>
+        В настройках этого сообщения включить системную галочку<br>
+        <b>«Запрет на пересылку и скачивание контента»</b><br>
+        После включения — файл открывается только внутри бота.<br>
+        Переслать или сохранить на устройство невозможно.
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <div class="node n4">
+    <div class="node-num">УЗЕЛ 4 — ВИТРИНА (ТОЧКА ВХОДА)</div>
+    <div class="node-title">Стартовое сообщение с меню товаров</div>
+    <div class="node-path">📍 Автоматизация → Сценарии → Стартовое сообщение</div>
+    <div class="node-body">
+      <ul>
+        <li>Текст: «Привет! Выбери базу промптов:» (заглушка)</li>
+        <li>Добавить <b>Inline-кнопки</b> — по одной на каждый товар</li>
+        <li>Тип кнопки: ведет к карточке товара из <b>Узла 2</b></li>
+      </ul>
+      Клиент жмет кнопку → Winwinbot автоматически подтягивает карточку и выставляет счет.
+    </div>
+  </div>
+
+  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <div class="node n5">
+    <div class="node-num">УЗЕЛ 5 — ССЫЛКА ДЛЯ ВХОДА В БОТА</div>
+    <div class="node-title">Лендинг подписки</div>
+    <div class="node-path">📍 Продвижение → Мульти-лендинг → «Основной» лендинг</div>
+    <div class="node-body">
+      <ul>
+        <li>В свойствах лендинга: «Действие после подписки» → <b>«Изменение группы»</b> → группа <b>«Не оплатили»</b></li>
+        <li>Скопировать ссылку на лендинг — это ссылка для входа в магазин</li>
+      </ul>
+      Эту ссылку ученики школы получают в уроке и используют для своего магазина.
+    </div>
+  </div>
+
+  <div class="arrow">
+    <div class="arrow-line"></div>
+    <div class="arrow-label">Путь клиента</div>
+    <div class="arrow-head"></div>
+  </div>
+
+  <div class="final">
+    <div class="node-title">🔄 Как это работает для клиента</div>
+    <div class="step"><div class="num">1</div><div>Клиент переходит по ссылке лендинга → попадает в группу <b>«Не оплатили»</b> → видит витрину (Узел 4)</div></div>
+    <div class="step"><div class="num">2</div><div>Жмет кнопку товара → бот показывает карточку (Узел 2) и выставляет счет на оплату</div></div>
+    <div class="step"><div class="num">3</div><div>Клиент оплачивает → Winwinbot автоматически переводит его в группу <b>«Оплатили»</b></div></div>
+    <div class="step"><div class="num">4</div><div>Смена группы запускает триггер (Узел 3) → бот присылает <b>защищённый PDF</b></div></div>
+    <div class="step"><div class="num">5</div><div>Файл получен. Переслать или скачать — <b>невозможно</b></div></div>
+  </div>
+
+</div>
+
+</body>
+</html>
